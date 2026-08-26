@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>راديو العرب — إذاعات مباشرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PHONE MODE ============ -->
+<div id="phoneMode">
+
+  <header class="app-header">
+    <div class="dial" aria-hidden="true">
+      <div class="dial-ticks">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="dial-needle"></div>
+    </div>
+    <h1 class="app-title">راديو <span>العرب</span></h1>
+    <button id="modeToggle" class="mode-btn" onclick="toggleMode()">🚗 وضع القيادة</button>
+  </header>
+
+  <main class="phone-main">
+
+    <section id="phoneCountrySection">
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="ابحث عن دولة..." oninput="filterCountries()">
+      </div>
+      <div class="section-label">اختر الدولة</div>
+      <div id="countryGrid" class="country-grid"></div>
+    </section>
+
+    <section id="phoneStationsSection" style="display:none;">
+      <button class="back-btn" onclick="showPhoneCountries()">→ رجوع للدول</button>
+      <h2 id="phoneCountryTitle" class="stations-title"></h2>
+      <div id="phoneStationsList" class="stations-list"></div>
+    </section>
+
+  </main>
+
+  <div id="phonePlayer" class="player-bar" style="display:none;">
+    <div class="player-icon" id="phonePlayerIcon">📻</div>
+    <div class="player-info">
+      <h4 id="phonePlayerName">—</h4>
+      <p id="phonePlayerCountry">—</p>
+    </div>
+    <div class="player-controls">
+      <button class="ctrl-btn" onclick="prevStation()" aria-label="المحطة السابقة">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button class="ctrl-btn play-btn" id="phonePlayBtn" onclick="togglePlay()" aria-label="تشغيل/إيقاف">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="ctrl-btn" onclick="nextStation()" aria-label="المحطة التالية">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-3.5 6L4 6v12z"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ CARPLAY MODE ============ -->
+<div id="carplayMode" class="cp-shell" style="display:none;">
+
+  <div class="cp-topbar">
+    <button id="cpBackBtn" class="cp-back" onclick="cpGoBack()">→</button>
+    <h2 id="cpTitle" class="cp-title">الدول</h2>
+    <span id="cpClock" class="cp-clock">00:00</span>
+  </div>
+
+  <div class="cp-body">
+
+    <div id="cpScreenCountries" class="cp-screen">
+      <div class="cp-search-wrap">
+        <input id="cpSearchInput" type="text" placeholder="ابحث عن دولة..." oninput="cpFilterCountries()">
+      </div>
+      <div id="cpCountryGrid" class="cp-country-grid"></div>
+    </div>
+
+    <div id="cpScreenStations" class="cp-screen" style="display:none;">
+      <div id="cpStationsList" class="cp-stations-list"></div>
+    </div>
+
+    <div id="cpScreenNowPlaying" class="cp-screen cp-nowplaying" style="display:none;">
+      <div class="cp-art" id="cpArt">📻</div>
+      <h2 id="cpStationName">لم يتم اختيار محطة</h2>
+      <p id="cpStationCountry">—</p>
+      <div class="cp-transport">
+        <button class="cp-ctrl" onclick="prevStation()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="cp-ctrl cp-ctrl-main" id="cpPlayBtn" onclick="togglePlay()">▶</button>
+        <button class="cp-ctrl" onclick="nextStation()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-3.5 6L4 6v12z"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="cp-navbar">
+    <button id="cpNavCountries" class="cp-nav-btn active" onclick="cpNav('countries')">
+      <span class="cp-nav-icon">🌍</span><span>الدول</span>
+    </button>
+    <button id="cpNavStations" class="cp-nav-btn" onclick="cpNav('stations')" disabled>
+      <span class="cp-nav-icon">📡</span><span>المحطات</span>
+    </button>
+    <button id="cpNavNowPlaying" class="cp-nav-btn" onclick="cpNav('nowplaying')">
+      <span class="cp-nav-icon">🎧</span><span>المشغل</span>
+    </button>
+  </nav>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
